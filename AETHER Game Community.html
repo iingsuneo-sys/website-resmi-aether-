@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER | Komunitas Game & Developer 0_0 F\N</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#080a0f',
+                        surface: '#111622',
+                        surfaceLight: '#1a2234',
+                        gold: '#d4af37',
+                        neonBlue: '#38bdf8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #080a0f;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.07), transparent 40%);
+            color: #f1f5f9;
+        }
+
+        /* Teks Emas Mengkilap untuk Developer 0_0 F\N */
+        .gold-text {
+            background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 25%, #d4af37 50%, #fbf5b7 75%, #aa771c 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3.5s linear infinite;
+            font-weight: 800;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .dev-badge {
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
+            color: #080a0f;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+        }
+
+        .gold-border {
+            border-color: rgba(212, 175, 55, 0.35);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.08);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #273248;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand & Official Developer -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-700 flex items-center justify-center text-obsidian font-extrabold text-lg shadow-lg shadow-amber-500/20 shrink-0">
+                    A
+                </div>
+                <div class="flex flex-col leading-tight min-w-0">
+                    <span class="text-lg font-extrabold tracking-widest text-white">AETHER</span>
+                    <div class="flex items-center gap-1.5 text-[11px] truncate">
+                        <span class="text-slate-400">by</span>
+                        <span class="gold-text tracking-wider">0_0 F\N</span>
+                        <span class="dev-badge text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0">★ DEVELOPER</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action & User Profile -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btnOpenSubscribeHeader" onclick="openSubscribeModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/40 text-red-400 text-xs font-semibold transition">
+                    <i data-lucide="youtube" class="w-4 h-4"></i>
+                    <span>@Noob-o3z1y</span>
+                </button>
+
+                <button id="btnUploadTrigger" onclick="handleUploadClick()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-300 text-obsidian font-bold text-xs sm:text-sm hover:brightness-110 transition shadow-lg shadow-amber-500/20">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Upload Game</span>
+                    <span class="sm:hidden">Upload</span>
+                </button>
+
+                <div id="userArea" class="flex items-center gap-2">
+                    <button onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surfaceLight hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition">
+                        <i data-lucide="log-in" class="w-4 h-4 text-neonBlue"></i>
+                        <span>Masuk</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Hero & Subscribe Banner -->
+        <section class="relative overflow-hidden rounded-2xl border gold-border bg-gradient-to-r from-surface via-surfaceLight/80 to-surface p-5 sm:p-8">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-xs">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span class="text-slate-300">Official Developer:</span>
+                        <span class="gold-text tracking-wider">0_0 F\N</span>
+                        <span class="dev-badge text-[9px] font-bold px-1.5 py-0.5 rounded uppercase">★ DEVELOPER</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                        Portal Komunitas Game <span class="text-neonBlue">AETHER</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Temukan, mainkan langsung, sukai, dan unggah game buatanmu (format <code class="px-1.5 py-0.5 rounded bg-obsidian text-amber-300 text-xs">.html</code> & <code class="px-1.5 py-0.5 rounded bg-obsidian text-amber-300 text-xs">.app</code>). Ngobrol langsung secara real-time dengan sesama gamer dan developer!
+                    </p>
+                </div>
+
+                <!-- Subscribe Reminder Card -->
+                <div class="bg-obsidian/80 border border-red-500/30 rounded-2xl p-4 sm:w-80 shrink-0 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center text-white shrink-0">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-red-400 font-semibold uppercase tracking-wider">Wajib Subscribe</p>
+                            <p class="text-sm font-bold text-white">@Noob-o3z1y</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Untuk mendukung komunitas dan membuka akses <strong class="text-slate-200">Upload Game</strong>, wajib subscribe ke channel resmi kami.
+                    </p>
+                    <div class="flex gap-2">
+                        <a href="https://www.youtube.com/@Noob-o3z1y" target="_blank" rel="noopener noreferrer" onclick="markChannelOpened()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            Buka Channel
+                        </a>
+                        <button id="btnStatusSubBanner" onclick="openSubscribeModal()" class="py-2 px-3 rounded-xl bg-surfaceLight hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+                            Cek Status
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Grid: Game Catalog (Left) & Live Chat (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Column: Katalog Game -->
+            <section class="lg:col-span-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="gamepad-2" class="w-5 h-5 text-amber-400"></i>
+                        <h2 class="text-lg font-bold text-white">Katalog Game Komunitas</h2>
+                        <span id="gameCountBadge" class="px-2 py-0.5 rounded-full bg-surfaceLight border border-slate-700 text-xs text-slate-300">0</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="searchGameInput" type="text" oninput="renderGames()" placeholder="Cari game..." class="px-3 py-1.5 rounded-xl bg-surface border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 w-44 sm:w-56">
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Game -->
+                <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="col-span-full py-12 text-center bg-surface rounded-2xl border border-slate-800">
+                        <div class="inline-block w-8 h-8 border-2 border-amber-400 border-t-transparent rounded-full animate-spin mb-3"></div>
+                        <p class="text-sm text-slate-400">Memuat daftar game...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Live Chat Real-Time -->
+            <aside class="lg:col-span-4 bg-surface border border-slate-800 rounded-2xl flex flex-col h-[540px] sticky top-20 overflow-hidden shadow-xl">
+                <div class="px-4 py-3 border-b border-slate-800 bg-surfaceLight/50 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <h2 class="text-sm font-bold text-white">Live Chat Komunitas</h2>
+                    </div>
+                    <span class="text-[11px] text-slate-400">Real-time</span>
+                </div>
+
+                <!-- Daftar Pesan Chat -->
+                <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm">
+                    <p class="text-center text-xs text-slate-500 py-8">Memuat pesan obrolan...</p>
+                </div>
+
+                <!-- Form Kirim Pesan -->
+                <form id="chatForm" onsubmit="handleSendChat(event)" class="p-3 border-t border-slate-800 bg-obsidian/60">
+                    <div class="flex gap-2">
+                        <input id="chatInput" type="text" placeholder="Ketik pesan..." autocomplete="off" class="flex-1 px-3 py-2 rounded-xl bg-surfaceLight border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-bold transition flex items-center justify-center shrink-0">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <p id="chatLoginHint" class="text-[11px] text-slate-500 mt-1.5 hidden">
+                        * Wajib <button type="button" onclick="openAuthModal()" class="text-amber-400 underline">masuk / daftar</button> untuk mengirim pesan.
+                    </p>
+                </form>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-5 mt-8 text-center text-xs text-slate-500">
+        &copy; 2026 <span class="gold-text tracking-wider">0_0 F\N</span> <span class="dev-badge text-[9px] font-bold px-1 py-0.5 rounded uppercase mx-1">★ DEVELOPER</span> — Official AETHER Game Community.
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. Modal Login & Register -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md bg-surface border gold-border rounded-2xl p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 id="authModalTitle" class="text-xl font-bold text-white">Masuk ke AETHER</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Gunakan username & password bebas untuk akunmu.</p>
+                </div>
+                <button onclick="closeModal('authModal')" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="grid grid-cols-2 p-1 bg-obsidian rounded-xl border border-slate-800">
+                <button id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-surfaceLight text-white transition">Masuk</button>
+                <button id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Daftar Baru</button>
+            </div>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Username</label>
+                    <input id="authUsername" type="text" required minlength="2" maxlength="24" placeholder="Contoh: GamerPro atau 0_0 F\N" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400">
+                    <p class="text-[11px] text-amber-400/90 mt-1">
+                        Tips: Gunakan username <strong>0_0 F\N</strong> untuk tampilan Emas & Badge ★ DEVELOPER.
+                    </p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+                    <input id="authPassword" type="password" required minlength="3" placeholder="Masukkan password bebas..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-300 text-obsidian font-bold text-sm hover:brightness-110 transition">
+                    Masuk Sekarang
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Modal Wajib Subscribe Gate -->
+    <div id="subscribeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md bg-surface border border-red-500/40 rounded-2xl p-6 space-y-5 shadow-2xl text-center">
+            <div class="w-16 h-16 mx-auto rounded-full bg-red-600/20 border border-red-500/50 flex items-center justify-center text-red-500">
+                <i data-lucide="youtube" class="w-8 h-8"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-extrabold text-white">Wajib Subscribe Channel!</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Sebelum bisa <strong class="text-amber-300">mengupload game</strong> ke komunitas AETHER, Anda wajib subscribe ke channel YouTube resmi kami:
+                </p>
+                <div class="inline-block px-4 py-1.5 rounded-full bg-obsidian border border-slate-700 text-red-400 font-bold text-sm">
+                    @Noob-o3z1y
+                </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+                <a href="https://www.youtube.com/@Noob-o3z1y" target="_blank" rel="noopener noreferrer" onclick="markChannelOpened()" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition shadow-lg shadow-red-600/25">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    Buka Channel @Noob-o3z1y
+                </a>
+                <button onclick="confirmSubscribed()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-obsidian font-bold text-sm transition">
+                    ✓ Saya Sudah Subscribe
+                </button>
+                <button onclick="closeModal('subscribeModal')" class="w-full py-2 text-xs text-slate-400 hover:text-white transition">
+                    Nanti saja
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Modal Upload Game -->
+    <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-lg bg-surface border gold-border rounded-2xl p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-white">Upload Game Baru</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Wajib format file <strong class="text-amber-300">.html</strong> atau <strong class="text-amber-300">.app</strong> (maks 700 KB untuk simpan online).</p>
+                </div>
+                <button onclick="closeModal('uploadModal')" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="uploadForm" onsubmit="handleUploadGame(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Judul Game</label>
+                    <input id="gameTitleInput" type="text" required maxlength="50" placeholder="Contoh: Aether Space Shooter" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Deskripsi Singkat</label>
+                    <textarea id="gameDescInput" rows="3" required maxlength="200" placeholder="Ceritakan gameplay atau cara bermainnya..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400 resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Pilih File Game (.html atau .app)</label>
+                    <input id="gameFileInput" type="file" accept=".html,.app" required class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-obsidian hover:file:bg-amber-400 bg-obsidian border border-slate-700 rounded-xl p-2 cursor-pointer">
+                </div>
+                <button id="uploadSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-300 text-obsidian font-bold text-sm hover:brightness-110 transition flex items-center justify-center gap-2">
+                    <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                    <span>Publikasikan Game</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Modal Preview / Mainkan Game (.html) -->
+    <div id="playModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-3 sm:p-6">
+        <div class="w-full max-w-5xl h-[88vh] bg-surface border gold-border rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-4 py-3 border-b border-slate-800 bg-obsidian flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <h3 id="playModalTitle" class="text-sm sm:text-base font-bold text-white truncate">Memainkan Game</h3>
+                    <p id="playModalAuthor" class="text-xs text-slate-400 truncate"></p>
+                </div>
+                <button onclick="closePlayModal()" class="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/40 text-red-400 text-xs font-bold transition flex items-center gap-1 shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    Tutup
+                </button>
+            </div>
+            <iframe id="gameIframe" sandbox="allow-scripts allow-same-origin allow-forms" class="w-full flex-1 bg-white border-0"></iframe>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==================== FIREBASE & APP SCRIPT ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, 
+            collection, onSnapshot, arrayUnion, arrayRemove 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Konfigurasi Environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'aether-game-community';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let firebaseUser = null;
+
+        // State Aplikasi
+        const DEV_USERNAME = "0_0 F\\N";
+        let currentUser = null; // { username, isDev, isSubscribed }
+        let authMode = 'login'; // 'login' | 'register'
+        let channelOpened = false;
+        let allGames = [];
+        let allChats = [];
+
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // Utility Toast (Pengganti alert)
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
+                error: 'bg-red-950/95 border-red-500/60 text-red-200',
+                warning: 'bg-amber-950/95 border-amber-500/60 text-amber-200',
+                info: 'bg-surfaceLight/95 border-neonBlue/50 text-slate-100'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-medium shadow-xl transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        };
+
+        // Escape HTML untuk keamanan
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Render Nama User (Otomatis Emas + Badge jika 0_0 F\N)
+        function renderUsernameHTML(username) {
+            const safeName = escapeHtml(username);
+            if (username === DEV_USERNAME) {
+                return `<span class="inline-flex items-center gap-1.5 flex-wrap">
+                    <span class="gold-text tracking-wide">${safeName}</span>
+                    <span class="dev-badge text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider">★ DEVELOPER</span>
+                </span>`;
+            }
+            return `<span class="font-semibold text-slate-200">${safeName}</span>`;
+        }
+
+        // Simple hash password untuk demo client-side
+        function simpleHash(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0;
+            }
+            return 'h_' + Math.abs(hash).toString(36);
+        }
+
+        // Inisialisasi Firebase
+        async function initFirebase() {
+            if (!firebaseConfig) {
+                showToast('Firebase belum terhubung, menjalankan mode offline sementara.', 'warning');
+                seedDemoData();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    firebaseUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    firebaseUser = cred.user;
+                }
+
+                listenToGames();
+                listenToChats();
+            } catch (err) {
+                console.error('Firebase init error:', err);
+                showToast('Gagal menghubungkan database: ' + err.message, 'error');
+                seedDemoData();
+            }
+        }
+
+        // Demo data fallback jika tanpa Firebase
+        function seedDemoData() {
+            allGames = [
+                {
+                    id: 'demo-1',
+                    title: 'Aether Star Collector',
+                    description: 'Game mini demo resmi: tangkap bintang emas sebanyak mungkin di luar angkasa!',
+                    fileName: 'aether-star.html',
+                    fileExt: '.html',
+                    author: DEV_USERNAME,
+                    likes: ['0_0 F\\N'],
+                    createdAt: Date.now() - 100000,
+                    fileContent: `<!DOCTYPE html><html><body style="margin:0;background:#080a0f;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;">
+                        <h2 style="color:#d4af37;letter-spacing:3px;">AETHER STAR</h2>
+                        <p>Skor: <span id="s">0</span></p>
+                        <button id="b" style="padding:16px 28px;font-size:18px;border-radius:99px;border:none;background:linear-gradient(45deg,#bf953f,#fcf6ba);color:#080a0f;font-weight:bold;cursor:pointer;">★ Tangkap Bintang</button>
+                        <script>let s=0;document.getElementById('b').onclick=()=>{s++;document.getElementById('s').textContent=s;}<\/script>
+                    </body></html>`
+                }
+            ];
+            allChats = [
+                { id: 'c1', sender: DEV_USERNAME, text: 'Selamat datang di komunitas game AETHER! Jangan lupa subscribe @Noob-o3z1y sebelum upload game.', createdAt: Date.now() - 60000 }
+            ];
+            renderGames();
+            renderChats();
+        }
+
+        // ==================== FIRESTORE LISTENERS ====================
+        function listenToGames() {
+            if (!db || !firebaseUser) return;
+            const gamesRef = collection(db, 'artifacts', appId, 'public', 'data', 'games');
+            onSnapshot(gamesRef, (snapshot) => {
+                const list = [];
+                snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                allGames = list;
+
+                // Seed 1 game demo jika koleksi masih kosong
+                if (allGames.length === 0) {
+                    seedDemoData();
+                } else {
+                    renderGames();
+                }
+            }, (error) => {
+                console.error('Games snapshot error:', error);
+            });
+        }
+
+        function listenToChats() {
+            if (!db || !firebaseUser) return;
+            const chatsRef = collection(db, 'artifacts', appId, 'public', 'data', 'chats');
+            onSnapshot(chatsRef, (snapshot) => {
+                const list = [];
+                snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+                list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                allChats = list;
+                renderChats();
+            }, (error) => {
+                console.error('Chats snapshot error:', error);
+            });
+        }
+
+        // ==================== UI MODAL HELPERS ====================
+        window.openModal = (id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeModal = (id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        };
+
+        window.openAuthModal = () => openModal('authModal');
+        window.openSubscribeModal = () => openModal('subscribeModal');
+
+        window.switchAuthTab = (mode) => {
+            authMode = mode;
+            const tLogin = document.getElementById('tabLogin');
+            const tReg = document.getElementById('tabRegister');
+            const title = document.getElementById('authModalTitle');
+            const btn = document.getElementById('authSubmitBtn');
+            if (mode === 'login') {
+                tLogin.className = 'py-2 rounded-lg text-xs font-bold bg-surfaceLight text-white transition';
+                tReg.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                title.textContent = 'Masuk ke AETHER';
+                btn.textContent = 'Masuk Sekarang';
+            } else {
+                tReg.className = 'py-2 rounded-lg text-xs font-bold bg-surfaceLight text-white transition';
+                tLogin.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                title.textContent = 'Daftar Akun Baru';
+                btn.textContent = 'Daftar & Masuk';
+            }
+        };
+
+        // ==================== SISTEM LOGIN & REGISTER ====================
+        window.handleAuthSubmit = async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('authUsername').value.trim();
+            const password = document.getElementById('authPassword').value;
+            if (!username || !password) return;
+
+            const userKey = encodeURIComponent(username.toLowerCase());
+            const passHash = simpleHash(password);
+
+            if (db && firebaseUser) {
+                try {
+                    const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'accounts', userKey);
+                    const snap = await getDoc(userDocRef);
+
+                    if (authMode === 'register') {
+                        if (snap.exists()) {
+                            showToast('Username sudah dipakai! Silakan pilih Tab Masuk.', 'warning');
+                            return;
+                        }
+                        await setDoc(userDocRef, {
+                            username: username,
+                            passHash: passHash,
+                            isSubscribed: false,
+                            createdAt: Date.now()
+                        });
+                        currentUser = { username, isDev: username === DEV_USERNAME, isSubscribed: false };
+                        showToast(`Akun berhasil dibuat! Selamat datang, ${username}.`, 'success');
+                    } else {
+                        if (!snap.exists()) {
+                            showToast('Akun tidak ditemukan. Silakan daftar baru dulu.', 'error');
+                            return;
+                        }
+                        const data = snap.data();
+                        if (data.passHash !== passHash) {
+                            showToast('Password salah!', 'error');
+                            return;
+                        }
+                        currentUser = {
+                            username: data.username,
+                            isDev: data.username === DEV_USERNAME,
+                            isSubscribed: !!data.isSubscribed
+                        };
+                        showToast(`Berhasil masuk sebagai ${data.username}!`, 'success');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showToast('Terjadi kesalahan: ' + err.message, 'error');
+                    return;
+                }
+            } else {
+                // Mode offline
+                currentUser = { username, isDev: username === DEV_USERNAME, isSubscribed: false };
+                showToast(`Masuk sebagai ${username} (Mode Offline)`, 'info');
+            }
+
+            updateUserUI();
+            closeModal('authModal');
+            document.getElementById('authForm').reset();
+            renderGames();
+        };
+
+        window.handleLogout = () => {
+            currentUser = null;
+            updateUserUI();
+            renderGames();
+            showToast('Anda telah keluar dari akun.', 'info');
+        };
+
+        function updateUserUI() {
+            const area = document.getElementById('userArea');
+            const hint = document.getElementById('chatLoginHint');
+            const subBannerBtn = document.getElementById('btnStatusSubBanner');
+
+            if (!currentUser) {
+                area.innerHTML = `<button onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surfaceLight hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition">
+                    <i data-lucide="log-in" class="w-4 h-4 text-neonBlue"></i>
+                    <span>Masuk</span>
+                </button>`;
+                hint.classList.remove('hidden');
+                if (subBannerBtn) subBannerBtn.textContent = 'Cek Status';
+            } else {
+                area.innerHTML = `
+                    <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian border border-slate-700/80 text-xs">
+                        ${renderUsernameHTML(currentUser.username)}
+                    </div>
+                    <button onclick="handleLogout()" title="Keluar" class="p-2 rounded-xl bg-surfaceLight hover:bg-red-900/40 border border-slate-700 text-slate-300 hover:text-red-400 transition">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    </button>
+                `;
+                hint.classList.add('hidden');
+                if (subBannerBtn) {
+                    subBannerBtn.textContent = currentUser.isSubscribed ? '✓ Terverifikasi' : 'Konfirmasi Sub';
+                }
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== WAJIB SUBSCRIBE GATE ====================
+        window.markChannelOpened = () => {
+            channelOpened = true;
+            showToast('Terima kasih! Setelah subscribe, klik "Saya Sudah Subscribe".', 'info');
+        };
+
+        window.confirmSubscribed = async () => {
+            if (!channelOpened) {
+                showToast('Silakan klik "Buka Channel @Noob-o3z1y" terlebih dahulu!', 'warning');
+                return;
+            }
+            if (currentUser) {
+                currentUser.isSubscribed = true;
+                if (db && firebaseUser) {
+                    const userKey = encodeURIComponent(currentUser.username.toLowerCase());
+                    const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'accounts', userKey);
+                    await updateDoc(userDocRef, { isSubscribed: true }).catch(() => {});
+                }
+                updateUserUI();
+            }
+            closeModal('subscribeModal');
+            showToast('Terima kasih sudah subscribe @Noob-o3z1y! Akses Upload Game terbuka.', 'success');
+            if (currentUser) openModal('uploadModal');
+        };
+
+        window.handleUploadClick = () => {
+            if (!currentUser) {
+                showToast('Silakan masuk atau daftar akun terlebih dahulu.', 'warning');
+                openAuthModal();
+                return;
+            }
+            if (!currentUser.isSubscribed) {
+                openModal('subscribeModal');
+                return;
+            }
+            openModal('uploadModal');
+        };
+
+        // ==================== UPLOAD GAME (.html / .app) ====================
+        window.handleUploadGame = async function(e) {
+            e.preventDefault();
+            if (!currentUser || !currentUser.isSubscribed) {
+                openModal('subscribeModal');
+                return;
+            }
+
+            const title = document.getElementById('gameTitleInput').value.trim();
+            const description = document.getElementById('gameDescInput').value.trim();
+            const fileInput = document.getElementById('gameFileInput');
+            const file = fileInput.files[0];
+
+            if (!file) return;
+
+            const lowerName = file.name.toLowerCase();
+            if (!lowerName.endsWith('.html') && !lowerName.endsWith('.app')) {
+                showToast('Format file wajib .html atau .app!', 'error');
+                return;
+            }
+
+            const fileExt = lowerName.endsWith('.html') ? '.html' : '.app';
+            if (file.size > 700 * 1024) {
+                showToast('Ukuran file terlalu besar (maksimal 700 KB untuk upload langsung).', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('uploadSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Mengunggah...';
+
+            try {
+                let fileContent = '';
+                if (fileExt === '.html') {
+                    fileContent = await file.text();
+                } else {
+                    // Untuk .app simpan metadata atau base64 kecil
+                    fileContent = await new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                const newGame = {
+                    title,
+                    description,
+                    fileName: file.name,
+                    fileExt,
+                    fileSize: file.size,
+                    fileContent,
+                    author: currentUser.username,
+                    likes: [],
+                    createdAt: Date.now()
+                };
+
+                if (db && firebaseUser) {
+                    const gamesRef = collection(db, 'artifacts', appId, 'public', 'data', 'games');
+                    await addDoc(gamesRef, newGame);
+                } else {
+                    allGames.unshift({ id: 'local-' + Date.now(), ...newGame });
+                    renderGames();
+                }
+
+                showToast(`Game "${title}" berhasil dipublikasikan!`, 'success');
+                document.getElementById('uploadForm').reset();
+                closeModal('uploadModal');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal mengupload game: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="upload-cloud" class="w-4 h-4"></i><span>Publikasikan Game</span>`;
+                lucide.createIcons();
+            }
+        };
+
+        // ==================== KATALOG GAME & LIKE ====================
+        window.renderGames = function() {
+            const grid = document.getElementById('gamesGrid');
+            const badge = document.getElementById('gameCountBadge');
+            const query = (document.getElementById('searchGameInput')?.value || '').toLowerCase();
+
+            const filtered = allGames.filter(g => 
+                (g.title || '').toLowerCase().includes(query) ||
+                (g.description || '').toLowerCase().includes(query) ||
+                (g.author || '').toLowerCase().includes(query)
+            );
+
+            badge.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center bg-surface rounded-2xl border border-slate-800">
+                    <i data-lucide="ghost" class="w-10 h-10 text-slate-600 mx-auto mb-2"></i>
+                    <p class="text-sm text-slate-400">Belum ada game ditemukan.</p>
+                </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = filtered.map(game => {
+                const likesArr = Array.isArray(game.likes) ? game.likes : [];
+                const isLiked = currentUser && likesArr.includes(currentUser.username);
+                const isHtml = game.fileExt === '.html';
+
+                return `
+                    <article class="bg-surface border ${game.author === DEV_USERNAME ? 'gold-border' : 'border-slate-800'} rounded-2xl p-4 flex flex-col justify-between gap-4 hover:border-amber-400/50 transition shadow-lg">
+                        <div class="space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="text-base font-bold text-white leading-snug">${escapeHtml(game.title)}</h3>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${isHtml ? 'bg-neonBlue/15 text-neonBlue border border-neonBlue/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'} shrink-0">
+                                    ${escapeHtml(game.fileExt || '.html')}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">${escapeHtml(game.description)}</p>
+                            <div class="text-xs flex items-center gap-1.5 pt-1">
+                                <span class="text-slate-500">Oleh:</span>
+                                ${renderUsernameHTML(game.author)}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
+                            <button onclick="handleToggleLike('${game.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition ${isLiked ? 'bg-pink-500/20 text-pink-400 border border-pink-500/40' : 'bg-surfaceLight text-slate-300 hover:text-pink-400 border border-slate-700'}">
+                                <i data-lucide="heart" class="w-3.5 h-3.5 ${isLiked ? 'fill-pink-400' : ''}"></i>
+                                <span>${likesArr.length}</span>
+                            </button>
+
+                            <div class="flex items-center gap-1.5">
+                                ${isHtml ? `
+                                    <button onclick="playGame('${game.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-300 text-obsidian text-xs font-bold hover:brightness-110 transition">
+                                        <i data-lucide="play" class="w-3.5 h-3.5 fill-obsidian"></i>
+                                        Mainkan
+                                    </button>
+                                ` : ''}
+                                <button onclick="downloadGame('${game.id}')" title="Download File" class="p-1.5 rounded-xl bg-surfaceLight hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        };
+
+        window.handleToggleLike = async (gameId) => {
+            if (!currentUser) {
+                showToast('Silakan masuk terlebih dahulu untuk menyukai game.', 'warning');
+                openAuthModal();
+                return;
+            }
+            const game = allGames.find(g => g.id === gameId);
+            if (!game) return;
+
+            const likesArr = Array.isArray(game.likes) ? game.likes : [];
+            const alreadyLiked = likesArr.includes(currentUser.username);
+
+            if (db && firebaseUser && !gameId.startsWith('demo-')) {
+                try {
+                    const gameRef = doc(db, 'artifacts', appId, 'public', 'data', 'games', gameId);
+                    await updateDoc(gameRef, {
+                        likes: alreadyLiked ? arrayRemove(currentUser.username) : arrayUnion(currentUser.username)
+                    });
+                } catch (err) {
+                    showToast('Gagal menyimpan like: ' + err.message, 'error');
+                }
+            } else {
+                if (alreadyLiked) {
+                    game.likes = likesArr.filter(u => u !== currentUser.username);
+                } else {
+                    game.likes = [...likesArr, currentUser.username];
+                }
+                renderGames();
+            }
+        };
+
+        window.playGame = (gameId) => {
+            const game = allGames.find(g => g.id === gameId);
+            if (!game || game.fileExt !== '.html') return;
+
+            document.getElementById('playModalTitle').textContent = game.title;
+            document.getElementById('playModalAuthor').textContent = 'Oleh: ' + game.author;
+            const iframe = document.getElementById('gameIframe');
+            iframe.srcdoc = game.fileContent || '<p style="font-family:sans-serif;padding:20px;">Konten game kosong.</p>';
+            openModal('playModal');
+        };
+
+        window.closePlayModal = () => {
+            document.getElementById('gameIframe').srcdoc = '';
+            closeModal('playModal');
+        };
+
+        window.downloadGame = (gameId) => {
+            const game = allGames.find(g => g.id === gameId);
+            if (!game) return;
+            const a = document.createElement('a');
+            if (game.fileExt === '.html') {
+                const blob = new Blob([game.fileContent || ''], { type: 'text/html' });
+                a.href = URL.createObjectURL(blob);
+            } else {
+                a.href = game.fileContent;
+            }
+            a.download = game.fileName || (game.title + game.fileExt);
+            a.click();
+            showToast(`Mengunduh ${a.download}...`, 'info');
+        };
+
+        // ==================== LIVE CHAT REAL-TIME ====================
+        function renderChats() {
+            const box = document.getElementById('chatMessages');
+            if (allChats.length === 0) {
+                box.innerHTML = `<p class="text-center text-xs text-slate-500 py-8">Belum ada pesan. Mulai obrolan sekarang!</p>`;
+                return;
+            }
+
+            box.innerHTML = allChats.map(msg => {
+                const isMe = currentUser && msg.sender === currentUser.username;
+                const timeStr = msg.createdAt ? new Date(msg.createdAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+                return `
+                    <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                        <div class="flex items-center gap-1.5 mb-1 text-[11px]">
+                            ${renderUsernameHTML(msg.sender)}
+                            <span class="text-slate-600 text-[10px]">${timeStr}</span>
+                        </div>
+                        <div class="max-w-[85%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
+                            msg.sender === DEV_USERNAME 
+                                ? 'bg-amber-500/15 border border-amber-400/40 text-amber-100' 
+                                : isMe 
+                                    ? 'bg-neonBlue/20 border border-neonBlue/30 text-white' 
+                                    : 'bg-surfaceLight border border-slate-700/80 text-slate-200'
+                        }">
+                            ${escapeHtml(msg.text)}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            box.scrollTop = box.scrollHeight;
+        }
+
+        window.handleSendChat = async function(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                showToast('Masuk / daftar akun dulu untuk mengirim pesan!', 'warning');
+                openAuthModal();
+                return;
+            }
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            const msgData = {
+                sender: currentUser.username,
+                text,
+                createdAt: Date.now()
+            };
+
+            if (db && firebaseUser) {
+                try {
+                    const chatsRef = collection(db, 'artifacts', appId, 'public', 'data', 'chats');
+                    await addDoc(chatsRef, msgData);
+                } catch (err) {
+                    showToast('Gagal mengirim pesan: ' + err.message, 'error');
+                }
+            } else {
+                allChats.push({ id: 'local-' + Date.now(), ...msgData });
+                renderChats();
+            }
+        };
+
+        // Start App
+        updateUserUI();
+        initFirebase();
+    </script>
+</body>
+</html>
